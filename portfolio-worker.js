@@ -1,5 +1,5 @@
-const VERSION = "97baba0d9ddd0e74";
-const CORE = ["/","/work/","/about/","/contact/","/privacy/","/404.html","/offline/","/unavailable/","/theme-init.js","/site.webmanifest","/favicon.svg","/favicon-32.png","/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/astro-assets/DeveloperHero.astro_astro_type_script_index_0_lang.DwOpts8A.js","/astro-assets/MediaFrame.PBfV8_tm.css","/astro-assets/SiteLayout.B76EBQ8M.css","/astro-assets/SiteLayout.astro_astro_type_script_index_1_lang.ByX3ZjN_.js","/astro-assets/ThemeToggle.astro_astro_type_script_index_0_lang.DRoge5m5.js","/astro-assets/index.DrnMgEb0.css","/astro-assets/poppins-latin-400-normal.cpxAROuN.woff2","/astro-assets/poppins-latin-500-normal.C8OXljZJ.woff2","/astro-assets/poppins-latin-600-normal.zEkxB9Mr.woff2","/astro-assets/index.C0lPSUEH.css","/astro-assets/site-motion.B-N98PzR.js","/astro-assets/poppins-latin-400-normal.BOb3E3N0.woff","/astro-assets/poppins-latin-500-normal.DGXqpDMm.woff","/astro-assets/poppins-latin-600-normal.BJdTmd5m.woff"];
+const VERSION = "9c117dbb0d67efff";
+const CORE = ["/","/work/","/about/","/contact/","/privacy/","/404.html","/offline/","/unavailable/","/theme-init.js","/site.webmanifest","/favicon.svg","/favicon-32.png","/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/astro-assets/DeveloperHero.astro_astro_type_script_index_0_lang.DwOpts8A.js","/astro-assets/MediaFrame.PBfV8_tm.css","/astro-assets/SiteLayout.CEZabLcW.css","/astro-assets/SiteLayout.astro_astro_type_script_index_1_lang.DBnYo60z.js","/astro-assets/ThemeToggle.astro_astro_type_script_index_0_lang.DRoge5m5.js","/astro-assets/index.DrnMgEb0.css","/astro-assets/poppins-latin-400-normal.cpxAROuN.woff2","/astro-assets/poppins-latin-500-normal.C8OXljZJ.woff2","/astro-assets/poppins-latin-600-normal.zEkxB9Mr.woff2","/astro-assets/index.C0lPSUEH.css","/astro-assets/site-motion.B-N98PzR.js","/astro-assets/poppins-latin-400-normal.BOb3E3N0.woff","/astro-assets/poppins-latin-500-normal.DGXqpDMm.woff","/astro-assets/poppins-latin-600-normal.BJdTmd5m.woff"];
 const prefix = 'iliuta-portfolio-';
 const shell = prefix + 'shell-' + VERSION;
 const visited = prefix + 'visited-' + VERSION;
@@ -46,7 +46,6 @@ async function navigate(request, pathname, event) {
   // Query parameters only affect client-side state. Directory routes use one cache entry.
   const key = documentKey(pathname);
   const cache = await caches.open(visited);
-  const cached = await cache.match(key) ?? await caches.match(key, { cacheName: shell });
   const refresh = fetch(request, { cache: 'no-cache', signal: AbortSignal.timeout(2500) }).then(async (response) => {
     if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
       const saved = response.clone();
@@ -58,7 +57,11 @@ async function navigate(request, pathname, event) {
     }
     if (response.status >= 500) return fallback('/unavailable/', 503, 'Temporarily unavailable');
     return response;
-  }).catch(() => cached ?? fallback('/offline/', 503, 'You are offline'));
+  }).catch(async () => {
+    // The first-visit message may have populated the cache during the network attempt.
+    return await cache.match(key) ?? await caches.match(key, { cacheName: shell }) ??
+      fallback('/offline/', 503, 'You are offline');
+  });
   return refresh;
 }
 
@@ -91,10 +94,11 @@ self.addEventListener('message', (event) => {
   const url = new URL(event.source.url);
   if (url.origin !== self.location.origin || !/^\/work\/(?:archive\/)?[a-z0-9-]+\/?$/.test(url.pathname)) return;
 
+  const key = documentKey(url.pathname);
   event.waitUntil((async () => {
     const response = await fetch(url, { cache: 'no-cache', redirect: 'error', signal: AbortSignal.timeout(2500) });
     if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
-      await store(await caches.open(visited), documentKey(url.pathname), response, 64);
+      await store(await caches.open(visited), key, response, 64);
     }
   })().catch(() => {
     // The next online navigation can populate the cache if this request fails.
