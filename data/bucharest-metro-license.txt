@@ -1,0 +1,15 @@
+Bucharest Metro map data
+
+Route geometry, stop positions, Dâmbovița geometry, streets, parks, bodies of water and building footprints © OpenStreetMap contributors. The bundled extracts are derivative databases under the Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The snapshot date and source route relation IDs are in bucharest-metro.json. The streets and buildings extract is in bucharest-metro-basemap.json. Both files include source and licence metadata.
+
+The basemap stores selected major roads, larger green spaces and water areas, and representative building footprints across Bucharest. It renders a building at its mapped height in metres where available, estimates three metres per mapped floor where a height is unavailable, and uses nine metres for the remaining footprints. The extract is for map orientation and 3D exploration.
+
+The station lift flag records selected lift markers in the Metrorex network diagram. An unmarked station is unknown in this map. The overlay provides no live availability or confirmation of a complete step-free journey.
+https://www.metrorex.ro/storage/documents/1732693185harta_metrorex.pdf
+
+The GeoLibre generator is a separate example and reads the operator GTFS archive locally.
+https://github.com/iliutastoica/GeoLibre-gis-platform/blob/feature/bucharest-metro-3d/python/examples/bucharest_metro.md
