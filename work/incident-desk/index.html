@@ -20,6 +20,10 @@
 <p>The demo uses seeded alert data so the same test can be repeated. Eighteen repository tests passed, including replay order, duplicate alerts and API bounds. In the Chromium check, reassigning an incident left the original alert facts intact. The Jira draft included the new owner and decision.</p>
 <h2 id="earthquake-exposure-preview">Earthquake exposure preview</h2>
 <p>In the private app preview, I added a 3D view that plots simulated earthquakes as magnitude columns next to fictional edge sites. A flat view uses the same markers, and a text list shows the distance from each site to the selected observation. A separate control can fetch recent USGS observations. The preview uses distance to help reviewers decide what to inspect next.</p>
+<figure class="evidence-capture">
+  <img src="/images/case-evidence/incident-earthquake-3d.webp" width="1282" height="577" alt="Isometric view with three magnitude columns and a distance list for a fictional Tokyo CDN site" loading="lazy" decoding="async">
+  <figcaption>3D earthquake exposure in the Incident Desk demo. The earthquakes are simulated, and the Tokyo CDN site is fictional. <a href="/images/case-evidence/incident-earthquake-3d.webp">View full-size earthquake capture</a>.</figcaption>
+</figure>
 <h2 id="boundaries-and-tradeoffs">Boundaries and tradeoffs</h2>
 <p>The replay API limits requests, and review notes stay in the current tab. A production deployment would need authenticated ingestion, shared rate limits, and a persistent audit log.</p>
 <p>I use a chart to make the trend visible and keep readable counts and statuses beside it. The reporting design notes treat awareness and classification as separate timestamps so a reviewer can assess the relevant rule. The prototype leaves that assessment and any submission to the reviewer.</p>
