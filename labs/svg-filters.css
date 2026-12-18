@@ -1,0 +1,18 @@
+body {
+  margin: 0;
+  background: #272727;
+  color: #fff;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
