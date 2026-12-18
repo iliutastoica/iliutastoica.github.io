@@ -1,4 +1,4 @@
-const VERSION = "9214e3c4878d1ee8";
+const VERSION = "87e2a0fb2952208e";
 const CORE = ["/","/work/","/about/","/contact/","/privacy/","/404.html","/offline/","/unavailable/","/theme-init.js","/site.webmanifest","/favicon.svg","/favicon-32.png","/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/_astro/DeveloperHero.astro_astro_type_script_index_0_lang.Bq2AEjP3.js","/_astro/MediaFrame.GCCBiWNK.css","/_astro/SiteLayout.C6ciuwup.css","/_astro/SiteLayout.astro_astro_type_script_index_1_lang.rOfU75oj.js","/_astro/ThemeToggle.astro_astro_type_script_index_0_lang.DRoge5m5.js","/_astro/index.axfPyNeg.css","/_astro/poppins-latin-400-normal.cpxAROuN.woff2","/_astro/poppins-latin-500-normal.C8OXljZJ.woff2","/_astro/poppins-latin-600-normal.zEkxB9Mr.woff2","/_astro/index.C2C0m44i.css","/_astro/work-contact.QsgVmfPQ.css","/_astro/site-motion.B-N98PzR.js","/_astro/poppins-latin-400-normal.BOb3E3N0.woff","/_astro/poppins-latin-500-normal.DGXqpDMm.woff","/_astro/poppins-latin-600-normal.BJdTmd5m.woff"];
 const prefix = 'iliuta-portfolio-';
 const shell = prefix + 'shell-' + VERSION;
